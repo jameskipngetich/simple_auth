@@ -3,7 +3,9 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.Arrays;
 import java.io.Console;         //to hide passwords
-public class simple_auth{
+import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
+public class Auth{
     /*
     A simple program to perform signup and login
     two member methods:
@@ -23,9 +25,23 @@ public class simple_auth{
 
             
             if ( console == null) {
-                //the program is not run on a true command line interface, hence cannot hide password
-                System.out.println("Enter Your Password: ");
-                password = Input.nextLine();
+                //the program is not run on a true command line interface, Then Use GUI
+               JPasswordField pf = new JPasswordField();
+                int okCxl = JOptionPane.showConfirmDialog(
+                    null, 
+                    pf, 
+                    "Enter Password", 
+                    JOptionPane.OK_CANCEL_OPTION, 
+                    JOptionPane.QUESTION_MESSAGE
+                );
+
+                if (okCxl == JOptionPane.OK_OPTION) {
+                    char[] passwordChars = pf.getPassword();
+                    String password = new String(passwordChars);
+                    
+                    // For security, clear the sensitive data from the character array
+                    Arrays.fill(passwordChars, ' ');
+                }
             }
             else{
                 //if the program is run on a true command line interface
@@ -49,8 +65,22 @@ public class simple_auth{
                 username = Input.nextLine();
                 if ( console == null) {
                 //the program is not run on a true command line interface, hence cannot hide password
-                System.out.println("Enter Your Password: ");
-                password = Input.nextLine();
+                JPasswordField pf = new JPasswordField();
+                int okCxl = JOptionPane.showConfirmDialog(
+                    null, 
+                    pf, 
+                    "Enter Password", 
+                    JOptionPane.OK_CANCEL_OPTION, 
+                    JOptionPane.QUESTION_MESSAGE
+                );
+
+                if (okCxl == JOptionPane.OK_OPTION) {
+                    char[] passwordChars = pf.getPassword();
+                    String password = new String(passwordChars);
+                   
+                    // For security, clear the sensitive data from the character array
+                    Arrays.fill(passwordChars, ' ');
+                }
             }
             else{
                 //if the program is run on a true command line interface
@@ -78,7 +108,7 @@ public class simple_auth{
 
        public static void main(String[] args){
             
-            simple_auth trial = new simple_auth();
+            Auth trial = new Auth();
             
             trial.signup();
             
