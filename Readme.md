@@ -17,6 +17,6 @@ Limit number of trials to prevent DOS
 Installation \
 Ensure to have git and java installed in your deployment environment \
 Run the following in your shell \
-> $ git clone https://github.com/jameskipngetich/simple_auth.git
+> `$ git clone https://github.com/jameskipngetich/simple_auth.git `
 
-> $ javac Auth.java
+> `$ javac Auth.java`
